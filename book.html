@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Book Details | LitNest</title>
+    <meta name="description" content="Read and discover amazing books at LitNest Library">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c1810;
+            --secondary-color: #8b4513;
+            --accent-color: #d4a76a;
+            --light-cream: #f8f4ef;
+            --dark-cream: #e8e0d5;
+            --text-dark: #2c1810;
+            --text-light: #f8f4ef;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-cream);
+            color: var(--text-dark);
+            transition: var(--transition);
+            line-height: 1.6;
+        }
+
+        body.dark-mode {
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+            --primary-color: #d4a76a;
+            --light-cream: #2a2a2a;
+            --dark-cream: #3a3a3a;
+        }
+
+        body.dark-mode h1, 
+        body.dark-mode h2, 
+        body.dark-mode h3, 
+        body.dark-mode h4, 
+        body.dark-mode h5, 
+        body.dark-mode h6 {
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .text-muted {
+            color: #999 !important;
+        }
+
+        body.dark-mode strong {
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .badge {
+            background: rgba(212, 167, 106, 0.3) !important;
+            color: var(--accent-color) !important;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+        }
+
+        /* Navigation */
+        .nav-bar {
+            background: white;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        body.dark-mode .nav-bar {
+            background: #2a2a2a;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .back-btn {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        body.dark-mode .back-btn {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .back-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateX(-3px);
+        }
+
+        body.dark-mode .back-btn:hover {
+            background: var(--accent-color);
+            color: #1a1a1a;
+        }
+
+        /* Hero Section */
+        .book-hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #4a2c1a 100%);
+            color: white;
+            padding: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .book-hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+        }
+
+        .book-title-main {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .book-author-name {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            font-weight: 400;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .book-meta {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            min-width: 120px;
+        }
+
+        .meta-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+        }
+
+        .meta-value {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            text-decoration: none;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .bookmark-btn {
+            background: var(--accent-color);
+            color: var(--primary-color);
+        }
+
+        .bookmark-btn:hover {
+            background: transparent;
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        .bookmark-btn.bookmarked {
+            background: transparent;
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        body.dark-mode .bookmark-btn {
+            background: var(--accent-color);
+            color: #1a1a1a;
+            border-color: var(--accent-color);
+        }
+
+        body.dark-mode .bookmark-btn:hover {
+            background: transparent;
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        body.dark-mode .bookmark-btn.bookmarked {
+            background: transparent;
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        body.dark-mode #bookmarkText {
+            color: inherit;
+        }
+
+        .share-btn {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .share-btn:hover {
+            background: white;
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Content Section */
+        .book-content-wrapper {
+            padding: 3rem 0;
+        }
+
+        .book-summary {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        body.dark-mode .book-summary {
+            background: #2a2a2a;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .content-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 2.5rem;
+            font-size: 1.15rem;
+            line-height: 1.8;
+        }
+
+        body.dark-mode .content-container {
+            background: #2a2a2a;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Sidebar */
+        .book-sidebar {
+            position: sticky;
+            top: 100px;
+        }
+
+        .book-cover-large {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--dark-cream), #d1b8a0);
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .book-cover-large img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+        }
+
+        body.dark-mode .info-card {
+            background: #2a2a2a;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        body.dark-mode .card {
+            background: #2a2a2a !important;
+            color: #e0e0e0 !important;
+        }
+
+        body.dark-mode .card-title,
+        body.dark-mode .card-text {
+            color: #e0e0e0 !important;
+        }
+
+        body.dark-mode .form-range {
+            background: #3a3a3a;
+        }
+
+        body.dark-mode .btn-primary {
+            background: var(--accent-color) !important;
+            color: #1a1a1a !important;
+            border-color: var(--accent-color) !important;
+        }
+
+        .info-title {
+            font-size: 1rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        body.dark-mode .info-title {
+            color: var(--accent-color);
+        }
+
+        .progress-bar-custom {
+            height: 8px;
+            background: rgba(139, 69, 19, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        /* Footer */
+        .book-footer {
+            background: var(--primary-color);
+            color: var(--light-cream);
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+
+        body.dark-mode .book-footer {
+            background: #0d0d0d;
+            border-top: 1px solid #333;
+        }
+
+        body.dark-mode .book-footer a {
+            color: #ccc !important;
+        }
+
+        body.dark-mode .book-footer a:hover {
+            color: var(--accent-color) !important;
+        }
+
+        /* Loading */
+        .loading-container {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .spinner {
+            font-size: 3rem;
+            color: var(--accent-color);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .book-title-main {
+                font-size: 2.5rem;
+            }
+            
+            .book-cover-large {
+                height: 300px;
+            }
+            
+            .book-sidebar {
+                position: static;
+                margin-bottom: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .book-hero {
+                padding: 2rem 0;
+            }
+            
+            .book-title-main {
+                font-size: 2rem;
+            }
+            
+            .book-meta {
+                gap: 1rem;
+            }
+            
+            .meta-item {
+                padding: 0.8rem 1rem;
+                min-width: 100px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .action-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav-bar">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <a href="library.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i> Back to Library
+                </a>
+                <div class="d-flex align-items-center gap-3">
+                    <button id="themeToggle" class="btn btn-sm btn-outline-secondary">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Book Content -->
+    <div id="bookContent">
+        <div class="loading-container">
+            <i class="fas fa-spinner spinner"></i>
+            <p class="mt-3">Loading book details...</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="book-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h3 class="mb-3">
+                        <i class="fas fa-book-open me-2"></i>LitNest Library
+                    </h3>
+                    <p class="mb-0">A curated collection of timeless literature for discerning readers.</p>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-3">Explore More</h5>
+                    <div class="row">
+                        <div class="col-6">
+                            <ul class="list-unstyled">
+                                <li><a href="library.html" class="text-light text-decoration-none">Browse All</a></li>
+                                <li><a href="library.html" class="text-light text-decoration-none">Popular Books</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-6">
+                            <ul class="list-unstyled">
+                                <li><a href="index.html" class="text-light text-decoration-none">Home</a></li>
+                                <li><a href="#" class="text-light text-decoration-none">About</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <h5 class="mb-3">Connect</h5>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="btn btn-outline-light btn-sm"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="btn btn-outline-light btn-sm"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="btn btn-outline-light btn-sm"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="btn btn-outline-light btn-sm"><i class="fab fa-goodreads"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4 opacity-25">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2024 LitNest Library by Hellen. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/book.js"></script>
+</body>
+</html>
