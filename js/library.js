@@ -31,12 +31,15 @@ function initializeTheme() {
 function toggleTheme() {
     document.body.classList.toggle('dark-mode');
     
+    const themeToggleBtn = document.getElementById('themeToggle');
+    if (!themeToggleBtn) return;
+    
     if (document.body.classList.contains('dark-mode')) {
         localStorage.setItem('theme', 'dark');
-        document.getElementById('themeToggle').innerHTML = '<i class="fas fa-sun"></i>';
+        themeToggleBtn.innerHTML = '<i class="fas fa-sun"></i>';
     } else {
         localStorage.setItem('theme', 'light');
-        document.getElementById('themeToggle').innerHTML = '<i class="fas fa-moon"></i>';
+        themeToggleBtn.innerHTML = '<i class="fas fa-moon"></i>';
     }
 }
 
@@ -179,7 +182,10 @@ function updateCollectionTitle(count) {
 // Event Listeners
 function setupEventListeners() {
     // Theme toggle
-    document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+    const themeToggleBtn = document.getElementById('themeToggle');
+    if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', toggleTheme);
+    }
     
     // Search input
     const searchInput = document.getElementById('searchInput');
@@ -205,10 +211,13 @@ function setupEventListeners() {
     });
     
     // Load More button
-    document.getElementById('loadMoreBtn').addEventListener('click', () => {
-        displayBooks(allFilteredBooks, true);
-        updateLoadMoreButton(allFilteredBooks.length);
-    });
+    const loadMoreBtn = document.getElementById('loadMoreBtn');
+    if (loadMoreBtn) {
+        loadMoreBtn.addEventListener('click', () => {
+            displayBooks(allFilteredBooks, true);
+            updateLoadMoreButton(allFilteredBooks.length);
+        });
+    }
     
     // Smooth scroll for book cards
     document.addEventListener('scroll', () => {

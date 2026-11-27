@@ -21,12 +21,15 @@ function initializeTheme() {
 function toggleTheme() {
     document.body.classList.toggle('dark-mode');
     
+    const themeToggleBtn = document.getElementById('themeToggle');
+    if (!themeToggleBtn) return;
+    
     if (document.body.classList.contains('dark-mode')) {
         localStorage.setItem('theme', 'dark');
-        document.getElementById('themeToggle').innerHTML = '<i class="fas fa-sun"></i>';
+        themeToggleBtn.innerHTML = '<i class="fas fa-sun"></i>';
     } else {
         localStorage.setItem('theme', 'light');
-        document.getElementById('themeToggle').innerHTML = '<i class="fas fa-moon"></i>';
+        themeToggleBtn.innerHTML = '<i class="fas fa-moon"></i>';
     }
 }
 
@@ -402,7 +405,22 @@ function showError(message) {
 
 // Event Listeners
 function setupEventListeners() {
-    document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+    const themeToggleBtn = document.getElementById('themeToggle');
+    if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', toggleTheme);
+    }
+    
+    // Back button with theme preservation
+    const backBtn = document.querySelector('.back-btn');
+    if (backBtn) {
+        backBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            // Ensure theme is saved before navigation
+            const currentTheme = document.body.classList.contains('dark-mode') ? 'dark' : 'light';
+            localStorage.setItem('theme', currentTheme);
+            window.location.href = 'library.html';
+        });
+    }
     
     // Bookmark button (delegated event)
     document.addEventListener('click', (e) => {
