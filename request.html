@@ -459,48 +459,74 @@
 
         // Initialize theme and event listeners after DOM is ready
         document.addEventListener('DOMContentLoaded', function() {
+            console.log('Request page loaded');
+            
+            // Initialize theme
             initializeTheme();
             
+            // Setup theme toggle
             const themeToggleBtn = document.getElementById('themeToggle');
             if (themeToggleBtn) {
                 themeToggleBtn.addEventListener('click', toggleTheme);
+                console.log('Theme toggle listener attached');
+            } else {
+                console.error('Theme toggle button not found!');
             }
-        });
-
-        // Form submission handler
-        document.getElementById('requestForm').addEventListener('submit', function(e) {
-            e.preventDefault();
             
-            // Get form data
-            const formData = {
-                title: document.getElementById('bookTitle').value,
-                author: document.getElementById('bookAuthor').value,
-                genre: document.getElementById('bookGenre').value,
-                year: document.getElementById('publishYear').value,
-                reason: document.getElementById('requestReason').value,
-                name: document.getElementById('requesterName').value,
-                email: document.getElementById('requesterEmail').value,
-                timestamp: new Date().toISOString()
-            };
+            // Setup back button
+            const backBtn = document.querySelector('.back-link');
+            if (backBtn) {
+                backBtn.addEventListener('click', function(e) {
+                    // Save current theme before navigation
+                    const currentTheme = document.body.classList.contains('dark-mode') ? 'dark' : 'light';
+                    localStorage.setItem('theme', currentTheme);
+                    console.log('Navigating to library with theme:', currentTheme);
+                    // Let the default link behavior handle navigation
+                });
+                console.log('Back button listener attached');
+            }
             
-            // Save to localStorage (in real app, would send to server)
-            const requests = JSON.parse(localStorage.getItem('bookRequests') || '[]');
-            requests.push(formData);
-            localStorage.setItem('bookRequests', JSON.stringify(requests));
-            
-            // Show success message
-            document.getElementById('successMessage').style.display = 'block';
-            
-            // Reset form
-            this.reset();
-            
-            // Scroll to success message
-            document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            
-            // Hide success message after 5 seconds
-            setTimeout(() => {
-                document.getElementById('successMessage').style.display = 'none';
-            }, 5000);
+            // Form submission handler
+            const requestForm = document.getElementById('requestForm');
+            if (requestForm) {
+                requestForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Get form data
+                    const formData = {
+                        title: document.getElementById('bookTitle').value,
+                        author: document.getElementById('bookAuthor').value,
+                        genre: document.getElementById('bookGenre').value,
+                        year: document.getElementById('publishYear').value,
+                        reason: document.getElementById('requestReason').value,
+                        name: document.getElementById('requesterName').value,
+                        email: document.getElementById('requesterEmail').value,
+                        timestamp: new Date().toISOString()
+                    };
+                    
+                    // Save to localStorage (in real app, would send to server)
+                    const requests = JSON.parse(localStorage.getItem('bookRequests') || '[]');
+                    requests.push(formData);
+                    localStorage.setItem('bookRequests', JSON.stringify(requests));
+                    
+                    // Show success message
+                    document.getElementById('successMessage').style.display = 'block';
+                    
+                    // Reset form
+                    this.reset();
+                    
+                    // Scroll to success message
+                    document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    
+                    // Hide success message after 5 seconds
+                    setTimeout(() => {
+                        document.getElementById('successMessage').style.display = 'none';
+                    }, 5000);
+                });
+                console.log('Form submit listener attached');
+            } else {
+                console.error('Request form not found!');
+            }
         });
     </script>
 </body>

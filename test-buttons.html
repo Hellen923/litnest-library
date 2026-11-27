@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Buttons</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 2rem;
+            background-color: #f8f4ef;
+            transition: all 0.3s ease;
+        }
+        
+        body.dark-mode {
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+        }
+        
+        .btn {
+            padding: 0.8rem 1.5rem;
+            margin: 0.5rem;
+            border: 2px solid #333;
+            background: white;
+            cursor: pointer;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        body.dark-mode .btn {
+            background: #2a2a2a;
+            border-color: #666;
+            color: #e0e0e0;
+        }
+        
+        .status {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: #e8e0d5;
+            border-radius: 8px;
+        }
+        
+        body.dark-mode .status {
+            background: #2a2a2a;
+        }
+    </style>
+</head>
+<body>
+    <h1>Button Test Page</h1>
+    
+    <div>
+        <button id="themeToggle" class="btn">
+            <i class="fas fa-moon"></i> Toggle Theme
+        </button>
+        
+        <a href="library.html" class="btn back-btn" style="display: inline-block; text-decoration: none;">
+            <i class="fas fa-arrow-left"></i> Back to Library
+        </a>
+    </div>
+    
+    <div class="status">
+        <h3>Status:</h3>
+        <p id="statusText">Buttons loaded. Click to test.</p>
+        <p><strong>Current Theme:</strong> <span id="currentTheme">light</span></p>
+        <p><strong>Theme Toggle Button Found:</strong> <span id="btnFound">checking...</span></p>
+        <p><strong>Event Listener Attached:</strong> <span id="listenerStatus">checking...</span></p>
+    </div>
+
+    <script>
+        console.log('=== Script Starting ===');
+        
+        // Log when DOM is ready
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('DOMContentLoaded fired');
+            
+            const themeToggleBtn = document.getElementById('themeToggle');
+            const backBtn = document.querySelector('.back-btn');
+            
+            console.log('Theme Toggle Button:', themeToggleBtn);
+            console.log('Back Button:', backBtn);
+            
+            document.getElementById('btnFound').textContent = themeToggleBtn ? 'YES' : 'NO';
+            
+            // Initialize theme
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            console.log('Saved theme:', savedTheme);
+            
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                if (themeToggleBtn) {
+                    themeToggleBtn.innerHTML = '<i class="fas fa-sun"></i> Toggle Theme';
+                }
+            }
+            
+            document.getElementById('currentTheme').textContent = savedTheme;
+            
+            // Attach theme toggle
+            if (themeToggleBtn) {
+                themeToggleBtn.addEventListener('click', function() {
+                    console.log('Theme toggle clicked!');
+                    document.body.classList.toggle('dark-mode');
+                    
+                    const isDark = document.body.classList.contains('dark-mode');
+                    
+                    if (isDark) {
+                        localStorage.setItem('theme', 'dark');
+                        themeToggleBtn.innerHTML = '<i class="fas fa-sun"></i> Toggle Theme';
+                        document.getElementById('currentTheme').textContent = 'dark';
+                    } else {
+                        localStorage.setItem('theme', 'light');
+                        themeToggleBtn.innerHTML = '<i class="fas fa-moon"></i> Toggle Theme';
+                        document.getElementById('currentTheme').textContent = 'light';
+                    }
+                    
+                    document.getElementById('statusText').textContent = 'Theme toggled to: ' + (isDark ? 'dark' : 'light');
+                });
+                
+                document.getElementById('listenerStatus').textContent = 'YES';
+                console.log('Event listener attached successfully');
+            } else {
+                document.getElementById('listenerStatus').textContent = 'NO - Button not found';
+                console.error('Theme toggle button not found!');
+            }
+            
+            // Attach back button handler
+            if (backBtn) {
+                backBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    console.log('Back button clicked!');
+                    const currentTheme = document.body.classList.contains('dark-mode') ? 'dark' : 'light';
+                    localStorage.setItem('theme', currentTheme);
+                    document.getElementById('statusText').textContent = 'Back button clicked! Theme saved: ' + currentTheme;
+                    
+                    // Uncomment to actually navigate:
+                    // window.location.href = 'library.html';
+                });
+                console.log('Back button event listener attached');
+            }
+        });
+        
+        console.log('=== Script Loaded (waiting for DOMContentLoaded) ===');
+    </script>
+</body>
+</html>
