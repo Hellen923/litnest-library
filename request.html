@@ -271,7 +271,7 @@
                             <i class="fas fa-moon"></i>
                         </button>
                         <a href="library.html" class="back-link">
-                            <i class="fas fa-arrow-left">Back to Library</i> 
+                            <i class="fas fa-arrow-left"></i> Back to Library
                         </a>
                     </div>
                 </div>
@@ -431,10 +431,16 @@
     </footer>
 
     <script>
+        console.log('=== Script section started ===');
+        
         // Theme Management
         function initializeTheme() {
+            console.log('initializeTheme() called');
             const savedTheme = localStorage.getItem('theme') || 'light';
             const themeToggleBtn = document.getElementById('themeToggle');
+            
+            console.log('Saved theme:', savedTheme);
+            console.log('Theme toggle button:', themeToggleBtn);
             
             if (savedTheme === 'dark') {
                 document.body.classList.add('dark-mode');
@@ -445,54 +451,73 @@
         }
 
         function toggleTheme() {
+            console.log('toggleTheme() called - Button was clicked!');
             document.body.classList.toggle('dark-mode');
             const themeToggleBtn = document.getElementById('themeToggle');
             
-            if (!themeToggleBtn) return;
+            if (!themeToggleBtn) {
+                console.error('Theme toggle button not found in toggleTheme!');
+                return;
+            }
             
             if (document.body.classList.contains('dark-mode')) {
                 localStorage.setItem('theme', 'dark');
                 themeToggleBtn.innerHTML = '<i class="fas fa-sun"></i>';
+                console.log('Switched to DARK mode');
             } else {
                 localStorage.setItem('theme', 'light');
                 themeToggleBtn.innerHTML = '<i class="fas fa-moon"></i>';
+                console.log('Switched to LIGHT mode');
             }
         }
 
         // Initialize theme and event listeners after DOM is ready
         document.addEventListener('DOMContentLoaded', function() {
-            console.log('Request page loaded');
+            console.log('=== DOMContentLoaded fired ===');
             
             // Initialize theme
             initializeTheme();
             
             // Setup theme toggle
             const themeToggleBtn = document.getElementById('themeToggle');
+            console.log('Looking for theme toggle button:', themeToggleBtn);
+            
             if (themeToggleBtn) {
-                themeToggleBtn.addEventListener('click', toggleTheme);
-                console.log('Theme toggle listener attached');
+                themeToggleBtn.addEventListener('click', function() {
+                    console.log('Theme button click detected!');
+                    toggleTheme();
+                });
+                console.log('✓ Theme toggle listener attached successfully');
             } else {
-                console.error('Theme toggle button not found!');
+                console.error('✗ Theme toggle button NOT FOUND!');
             }
             
             // Setup back button
             const backBtn = document.querySelector('.back-link');
+            console.log('Looking for back button:', backBtn);
+            
             if (backBtn) {
                 backBtn.addEventListener('click', function(e) {
+                    console.log('Back button clicked!');
                     // Save current theme before navigation
                     const currentTheme = document.body.classList.contains('dark-mode') ? 'dark' : 'light';
                     localStorage.setItem('theme', currentTheme);
                     console.log('Navigating to library with theme:', currentTheme);
                     // Let the default link behavior handle navigation
                 });
-                console.log('Back button listener attached');
+                console.log('✓ Back button listener attached successfully');
+            } else {
+                console.error('✗ Back button NOT FOUND!');
             }
             
             // Form submission handler
             const requestForm = document.getElementById('requestForm');
+            console.log('Looking for request form:', requestForm);
+            
             if (requestForm) {
                 requestForm.addEventListener('submit', function(e) {
                     e.preventDefault();
+                    console.log('Form submitted!');
                     
                     // Get form data
                     const formData = {
@@ -505,6 +530,8 @@
                         email: document.getElementById('requesterEmail').value,
                         timestamp: new Date().toISOString()
                     };
+                    
+                    console.log('Form data:', formData);
                     
                     // Save to localStorage (in real app, would send to server)
                     const requests = JSON.parse(localStorage.getItem('bookRequests') || '[]');
@@ -525,11 +552,15 @@
                         document.getElementById('successMessage').style.display = 'none';
                     }, 5000);
                 });
-                console.log('Form submit listener attached');
+                console.log('✓ Form submit listener attached successfully');
             } else {
-                console.error('Request form not found!');
+                console.error('✗ Request form NOT FOUND!');
             }
+            
+            console.log('=== All initialization complete ===');
         });
+        
+        console.log('=== Script section ended (waiting for DOMContentLoaded) ===');
     </script>
 </body>
 </html>
